@@ -21,7 +21,7 @@
       "tokens_after": 197,
       "token_reduction_pct": 99.37,
       "byte_reduction_pct": 98.23,
-      "median_latency_ms": 2.03,
+      "median_latency_ms": 2.06,
       "identical_output": false
     },
     {
@@ -37,7 +37,7 @@
       "tokens_after": 101,
       "token_reduction_pct": 99.65,
       "byte_reduction_pct": 99.18,
-      "median_latency_ms": 1.01,
+      "median_latency_ms": 1.05,
       "identical_output": false
     },
     {
@@ -53,7 +53,7 @@
       "tokens_after": 102,
       "token_reduction_pct": 97.96,
       "byte_reduction_pct": 95.55,
-      "median_latency_ms": 0.67,
+      "median_latency_ms": 0.73,
       "identical_output": false
     },
     {
@@ -69,7 +69,7 @@
       "tokens_after": 184,
       "token_reduction_pct": 98.97,
       "byte_reduction_pct": 98.08,
-      "median_latency_ms": 1.45,
+      "median_latency_ms": 1.46,
       "identical_output": false
     },
     {
@@ -118,7 +118,7 @@
       "tokens_after": 98,
       "token_reduction_pct": 99.71,
       "byte_reduction_pct": 99.45,
-      "median_latency_ms": 1.14,
+      "median_latency_ms": 1.17,
       "identical_output": false
     },
     {
@@ -134,7 +134,7 @@
       "tokens_after": 174,
       "token_reduction_pct": 99.63,
       "byte_reduction_pct": 99.34,
-      "median_latency_ms": 2.97,
+      "median_latency_ms": 3.18,
       "identical_output": false
     },
     {
@@ -150,7 +150,7 @@
       "tokens_after": 3981,
       "token_reduction_pct": 87.8,
       "byte_reduction_pct": 80.56,
-      "median_latency_ms": 4.48,
+      "median_latency_ms": 4.53,
       "identical_output": false
     },
     {
@@ -166,7 +166,7 @@
       "tokens_after": 98,
       "token_reduction_pct": 99.91,
       "byte_reduction_pct": 99.9,
-      "median_latency_ms": 3.37,
+      "median_latency_ms": 3.44,
       "identical_output": false
     },
     {
@@ -182,7 +182,7 @@
       "tokens_after": 306,
       "token_reduction_pct": 99.83,
       "byte_reduction_pct": 99.79,
-      "median_latency_ms": 13.19,
+      "median_latency_ms": 13.0,
       "identical_output": false
     },
     {
@@ -198,7 +198,7 @@
       "tokens_after": 1008,
       "token_reduction_pct": 98.37,
       "byte_reduction_pct": 99.16,
-      "median_latency_ms": 21.03,
+      "median_latency_ms": 20.47,
       "identical_output": false
     },
     {
@@ -229,7 +229,7 @@
       "tokens_after": 2019,
       "token_reduction_pct": 0.0,
       "byte_reduction_pct": 0.0,
-      "median_latency_ms": 0.95,
+      "median_latency_ms": 0.98,
       "identical_output": true
     },
     {
@@ -243,7 +243,7 @@
       "tokens_after": 3524,
       "token_reduction_pct": 0.0,
       "byte_reduction_pct": 0.0,
-      "median_latency_ms": 0.88,
+      "median_latency_ms": 0.94,
       "identical_output": true
     },
     {
@@ -259,7 +259,7 @@
       "tokens_after": 169,
       "token_reduction_pct": 98.97,
       "byte_reduction_pct": 98.84,
-      "median_latency_ms": 2.07,
+      "median_latency_ms": 2.1,
       "identical_output": false
     },
     {
@@ -275,7 +275,7 @@
       "tokens_after": 90,
       "token_reduction_pct": 99.73,
       "byte_reduction_pct": 99.38,
-      "median_latency_ms": 5.52,
+      "median_latency_ms": 5.39,
       "identical_output": false
     },
     {
@@ -291,7 +291,7 @@
       "tokens_after": 114,
       "token_reduction_pct": 99.9,
       "byte_reduction_pct": 99.89,
-      "median_latency_ms": 11.54,
+      "median_latency_ms": 11.26,
       "identical_output": false
     }
   ]

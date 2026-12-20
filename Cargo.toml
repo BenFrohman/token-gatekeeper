@@ -10,7 +10,7 @@ readme = "README.md"
 
 [lib]
 name = "token_gatekeeper"
-crate-type = ["rlib", "cdylib"]
+crate-type = ["rlib"]
 
 [[bin]]
 name = "token-gatekeeper"

@@ -12,7 +12,7 @@ I built token-gatekeeper: a 4-stage filter that strips token sinks before they r
 On a 6-category torture test: 599,226 → 7,837 tokens (−98.7%).
 Healthy Markdown/Rust: 0% change.
 
-Rust CLI + 178 KB WASM. MIT.
+Rust CLI + 156 KB WASM. MIT.
 ```
 
 ---
@@ -27,7 +27,7 @@ LLM context windows get filled with content that costs far more tokens than it i
 I built a small filter that sits between files, tool output and web fetches and the model. It runs four stages:
 
 1. Sniffer: magic bytes, NUL bytes, invalid UTF-8 and entropy > 6.0 bits/byte. Binary and compressed payloads become a 3-line stub with type, size and SHA-256.
-2. Scrubber: strips ANSI codes, collapses \r progress bars, and moves inline base64, PEM blocks, notebook images and long hex blobs to disk, leaving a pointer behind, and collapses a consecutive run of hashes into one pointer. Known sinks (*.min.js, *.map, lockfiles, node_modules/) are ignored by default.
+2. Scrubber: strips ANSI codes, collapses \r progress bars, and moves inline base64, PEM blocks, notebook images and long hex blobs to disk, leaving a pointer behind. A consecutive run of hashes collapses into one pointer. Known sinks (*.min.js, *.map, lockfiles, node_modules/) are ignored by default.
 3. Density circuit breaker: estimates bytes per token. Below 1.8 B/token, or for content made of extremely long lines, the raw payload is saved to disk and replaced by a structural summary.
 4. Compactors: HTML becomes a text skeleton, JSON/OpenAPI becomes a schema summary, CSV becomes headers + types + 3 sample rows, logs get repeated lines collapsed with counts, and lockfiles are recognised by content even without a filename.
 
@@ -51,9 +51,9 @@ Total: 599,226 → 7,837 tokens, a 98.7% reduction.
 
 Healthy controls were untouched: Markdown 2,019 → 2,019 and Rust source 3,524 → 3,524, both byte-identical to the input.
 
-Median latency was 0.67–21.0 ms per file, including process startup.
+Median latency was 0.73–20.5 ms per file, including process startup.
 
-It is written in Rust with zero dependencies. It ships as a native CLI and as a 178 KB WebAssembly module with no imports, plus a dependency-free Node wrapper. MIT licensed.
+It is written in Rust with zero dependencies. It ships as a native CLI and as a 156 KB WebAssembly module with no imports, plus a dependency-free Node wrapper. MIT licensed.
 
 CLI:   token-gatekeeper build.log
 Pipe:  cargo build 2>&1 | token-gatekeeper --filename build.log
@@ -91,7 +91,7 @@ Measured with tiktoken o200k_base on a reproducible 6-category torture test:
 
 All 13 sink fixtures: 599,226 → 7,837 tokens (−98.7%)
 Healthy Markdown and Rust: 0% change, byte-identical
-Median latency: 0.67–21.0 ms per file
+Median latency: 0.73–20.5 ms per file
 
 Full per-fixture table is in the README.
 ```
@@ -101,7 +101,7 @@ Full per-fixture table is in the README.
 Written in Rust with zero dependencies, MIT licensed.
 
 CLI: token-gatekeeper FILE, or pipe into it.
-WASM: a 178 KB module with no imports, plus a dependency-free Node wrapper, and a WASI build.
+WASM: a 156 KB module with no imports, plus a dependency-free Node wrapper, and a WASI build.
 
 The benchmark script and fixtures are included so anyone can rerun the numbers.
 ```
