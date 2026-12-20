@@ -31,6 +31,7 @@ jobs:
         run: cargo build --release --target wasm32-wasip1
       - name: Check committed WASM matches source build
         run: |
+          cp target/release/token-gatekeeper pkg/token-gatekeeper
           if ! cmp -s target/wasm32-unknown-unknown/release/token_gatekeeper.wasm pkg/token_gatekeeper.wasm || ! cmp -s target/wasm32-wasip1/release/token-gatekeeper.wasm pkg/token-gatekeeper-wasi.wasm; then
             echo "::warning::committed WASM differs from this toolchain's build; parity is checked against the fresh build"
           fi
