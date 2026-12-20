@@ -1,0 +1,27 @@
+[package]
+name = "token-gatekeeper"
+version = "0.1.0"
+edition = "2021"
+description = "Pre-Context Token Gatekeeper: a 4-stage ingestion filter that keeps token-sink content out of LLM context windows. Native CLI + WebAssembly."
+license = "MIT"
+authors = ["Benjamin Frohman"]
+repository = "https://github.com/BenFrohman/token-gatekeeper"
+readme = "README.md"
+
+[lib]
+name = "token_gatekeeper"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "token-gatekeeper"
+path = "src/main.rs"
+
+# Zero external dependencies: fast builds, tiny WASM.
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

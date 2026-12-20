@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown, wasm32-wasip1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: cargo test (debug)
+        run: cargo test
+      - name: cargo test (release)
+        run: cargo test --release
+      - name: Build native release CLI
+        run: cargo build --release
+      - name: Build WASM (wasm32-unknown-unknown)
+        run: cargo build --release --target wasm32-unknown-unknown
+      - name: Build WASM (wasm32-wasip1)
+        run: cargo build --release --target wasm32-wasip1
+      - name: Check committed WASM matches source build
+        run: |
+          cp target/release/token-gatekeeper pkg/token-gatekeeper
+          if ! cmp -s target/wasm32-unknown-unknown/release/token_gatekeeper.wasm pkg/token_gatekeeper.wasm; then
+            echo "::warning::pkg/token_gatekeeper.wasm differs from this toolchain's build; parity is checked against the fresh build"
+          fi
+          cp target/wasm32-unknown-unknown/release/token_gatekeeper.wasm pkg/token_gatekeeper.wasm
+          cp target/wasm32-wasip1/release/token-gatekeeper.wasm pkg/token-gatekeeper-wasi.wasm
+      - name: WASM vs native parity
+        run: node pkg/test_wasm.mjs

@@ -1,0 +1,298 @@
+{
+  "meta": {
+    "tokenizer": "tiktoken 0.14.0 / o200k_base",
+    "runs_per_fixture": 21,
+    "binary": "pkg/token-gatekeeper",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "cpu_count": 8,
+    "latency_note": "median wall-clock of a full process invocation (includes process startup)"
+  },
+  "rows": [
+    {
+      "category": "1 byte-fallback unicode",
+      "fixture": "unicode_byte_fallback.txt",
+      "action": "stage3",
+      "stages": [
+        "stage3:density"
+      ],
+      "bytes_before": 37789,
+      "bytes_after": 667,
+      "tokens_before": 31316,
+      "tokens_after": 197,
+      "token_reduction_pct": 99.37,
+      "byte_reduction_pct": 98.23,
+      "median_latency_ms": 2.03,
+      "identical_output": false
+    },
+    {
+      "category": "2 compressed/binary",
+      "fixture": "archive_payload.txt.gz",
+      "action": "stage1",
+      "stages": [
+        "stage1:magic-bytes"
+      ],
+      "bytes_before": 37075,
+      "bytes_after": 303,
+      "tokens_before": 28504,
+      "tokens_after": 101,
+      "token_reduction_pct": 99.65,
+      "byte_reduction_pct": 99.18,
+      "median_latency_ms": 1.01,
+      "identical_output": false
+    },
+    {
+      "category": "2 compressed/binary",
+      "fixture": "module.wasm",
+      "action": "stage1",
+      "stages": [
+        "stage1:magic-bytes"
+      ],
+      "bytes_before": 6517,
+      "bytes_after": 290,
+      "tokens_before": 5007,
+      "tokens_after": 102,
+      "token_reduction_pct": 97.96,
+      "byte_reduction_pct": 95.55,
+      "median_latency_ms": 0.67,
+      "identical_output": false
+    },
+    {
+      "category": "3 binary-in-text",
+      "fixture": "binary_in_text_report.html",
+      "action": "stage2",
+      "stages": [
+        "stage2:scrub(ansi=0, cr=0, externalized=152)"
+      ],
+      "bytes_before": 27779,
+      "bytes_after": 534,
+      "tokens_before": 17837,
+      "tokens_after": 184,
+      "token_reduction_pct": 98.97,
+      "byte_reduction_pct": 98.08,
+      "median_latency_ms": 1.45,
+      "identical_output": false
+    },
+    {
+      "category": "3 binary-in-text",
+      "fixture": "experiment7.ipynb",
+      "action": "stage4",
+      "stages": [
+        "stage2:scrub(ansi=0, cr=0, externalized=1)",
+        "stage4:json"
+      ],
+      "bytes_before": 25420,
+      "bytes_after": 494,
+      "tokens_before": 17107,
+      "tokens_after": 144,
+      "token_reduction_pct": 99.16,
+      "byte_reduction_pct": 98.06,
+      "median_latency_ms": 2.0,
+      "identical_output": false
+    },
+    {
+      "category": "4 web/compiler bloat",
+      "fixture": "vendor.bundle.min.js",
+      "action": "ignore",
+      "stages": [
+        "stage2:ignore"
+      ],
+      "bytes_before": 48840,
+      "bytes_after": 281,
+      "tokens_before": 16381,
+      "tokens_after": 97,
+      "token_reduction_pct": 99.41,
+      "byte_reduction_pct": 99.42,
+      "median_latency_ms": 1.1,
+      "identical_output": false
+    },
+    {
+      "category": "4 web/compiler bloat",
+      "fixture": "vendor.bundle.min.js.map",
+      "action": "ignore",
+      "stages": [
+        "stage2:ignore"
+      ],
+      "bytes_before": 50926,
+      "bytes_after": 282,
+      "tokens_before": 33719,
+      "tokens_after": 98,
+      "token_reduction_pct": 99.71,
+      "byte_reduction_pct": 99.45,
+      "median_latency_ms": 1.14,
+      "identical_output": false
+    },
+    {
+      "category": "4 web/compiler bloat",
+      "fixture": "illustration.svg",
+      "action": "stage3",
+      "stages": [
+        "stage3:density"
+      ],
+      "bytes_before": 85058,
+      "bytes_after": 558,
+      "tokens_before": 47231,
+      "tokens_after": 174,
+      "token_reduction_pct": 99.63,
+      "byte_reduction_pct": 99.34,
+      "median_latency_ms": 2.97,
+      "identical_output": false
+    },
+    {
+      "category": "4 web/compiler bloat",
+      "fixture": "page_dump.html",
+      "action": "stage4",
+      "stages": [
+        "stage4:html"
+      ],
+      "bytes_before": 105639,
+      "bytes_after": 20541,
+      "tokens_before": 32623,
+      "tokens_after": 3981,
+      "token_reduction_pct": 87.8,
+      "byte_reduction_pct": 80.56,
+      "median_latency_ms": 4.48,
+      "identical_output": false
+    },
+    {
+      "category": "5 structured data",
+      "fixture": "package-lock.json",
+      "action": "ignore",
+      "stages": [
+        "stage2:ignore"
+      ],
+      "bytes_before": 276375,
+      "bytes_after": 289,
+      "tokens_before": 112990,
+      "tokens_after": 98,
+      "token_reduction_pct": 99.91,
+      "byte_reduction_pct": 99.9,
+      "median_latency_ms": 3.37,
+      "identical_output": false
+    },
+    {
+      "category": "5 structured data",
+      "fixture": "telemetry.csv",
+      "action": "stage4",
+      "stages": [
+        "stage4:csv"
+      ],
+      "bytes_before": 389192,
+      "bytes_after": 828,
+      "tokens_before": 180024,
+      "tokens_after": 306,
+      "token_reduction_pct": 99.83,
+      "byte_reduction_pct": 99.79,
+      "median_latency_ms": 13.19,
+      "identical_output": false
+    },
+    {
+      "category": "5 structured data",
+      "fixture": "openapi.json",
+      "action": "stage4",
+      "stages": [
+        "stage4:json"
+      ],
+      "bytes_before": 325494,
+      "bytes_after": 2747,
+      "tokens_before": 62015,
+      "tokens_after": 1008,
+      "token_reduction_pct": 98.37,
+      "byte_reduction_pct": 99.16,
+      "median_latency_ms": 21.03,
+      "identical_output": false
+    },
+    {
+      "category": "6 terminal/build logs",
+      "fixture": "build.log",
+      "action": "stage4",
+      "stages": [
+        "stage2:scrub(ansi=1934, cr=51, externalized=0)",
+        "stage4:log"
+      ],
+      "bytes_before": 29832,
+      "bytes_after": 4871,
+      "tokens_before": 14472,
+      "tokens_after": 1347,
+      "token_reduction_pct": 90.69,
+      "byte_reduction_pct": 83.67,
+      "median_latency_ms": 1.31,
+      "identical_output": false
+    },
+    {
+      "category": "control (healthy)",
+      "fixture": "control_README.md",
+      "action": "passthrough",
+      "stages": [],
+      "bytes_before": 12360,
+      "bytes_after": 12360,
+      "tokens_before": 2019,
+      "tokens_after": 2019,
+      "token_reduction_pct": 0.0,
+      "byte_reduction_pct": 0.0,
+      "median_latency_ms": 0.95,
+      "identical_output": true
+    },
+    {
+      "category": "control (healthy)",
+      "fixture": "control_lib.rs",
+      "action": "passthrough",
+      "stages": [],
+      "bytes_before": 11953,
+      "bytes_after": 11953,
+      "tokens_before": 3524,
+      "tokens_after": 3524,
+      "token_reduction_pct": 0.0,
+      "byte_reduction_pct": 0.0,
+      "median_latency_ms": 0.88,
+      "identical_output": true
+    },
+    {
+      "category": "4 web/compiler bloat [--no-ignore]",
+      "fixture": "vendor.bundle.min.js",
+      "action": "stage3",
+      "stages": [
+        "stage3:density"
+      ],
+      "bytes_before": 48840,
+      "bytes_after": 567,
+      "tokens_before": 16381,
+      "tokens_after": 169,
+      "token_reduction_pct": 98.97,
+      "byte_reduction_pct": 98.84,
+      "median_latency_ms": 2.07,
+      "identical_output": false
+    },
+    {
+      "category": "4 web/compiler bloat [--no-ignore]",
+      "fixture": "vendor.bundle.min.js.map",
+      "action": "stage4",
+      "stages": [
+        "stage4:json"
+      ],
+      "bytes_before": 50926,
+      "bytes_after": 316,
+      "tokens_before": 33719,
+      "tokens_after": 90,
+      "token_reduction_pct": 99.73,
+      "byte_reduction_pct": 99.38,
+      "median_latency_ms": 5.52,
+      "identical_output": false
+    },
+    {
+      "category": "5 structured data [--no-ignore]",
+      "fixture": "package-lock.json",
+      "action": "stage4",
+      "stages": [
+        "stage4:lockfile"
+      ],
+      "bytes_before": 276375,
+      "bytes_after": 308,
+      "tokens_before": 112990,
+      "tokens_after": 114,
+      "token_reduction_pct": 99.9,
+      "byte_reduction_pct": 99.89,
+      "median_latency_ms": 11.54,
+      "identical_output": false
+    }
+  ]
+}

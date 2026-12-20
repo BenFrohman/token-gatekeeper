@@ -1,0 +1,9 @@
+/target/
+/.toolchains/
+/.venv/
+/benchmarks/.bench-blobs/
+.token-gatekeeper-blobs/
+/pkg/token-gatekeeper
+__pycache__/
+*.pyc
+/.wasm-test-blobs/
